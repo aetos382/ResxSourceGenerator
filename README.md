@@ -1,6 +1,6 @@
 # Aetos.ResxSourceGenerator
 
-resx ファイルから、文字列リソースを読むための C# のクラスを生成するソース ジェネレーター。`Microsoft.CodeAnalysis.ResxSourceGenerator` と、メタデータの名前と動作を揃えている。
+resx ファイルから、文字列リソースを読むための C# のクラスを生成するソース ジェネレーター。
 
 Roslyn 5.9 以降を含む .NET SDK と、C# 8 以降が要る。
 
@@ -19,6 +19,8 @@ Roslyn 5.9 以降を含む .NET SDK と、C# 8 以降が要る。
 クラスの完全修飾名は、`RootNamespace`、プロジェクトからの相対フォルダー、ファイル名をつないだものになる。`RootNamespace` が `Contoso` のプロジェクトの `Properties/Resources.resx` からは、`Contoso.Properties.Resources` を生成する。`Link` を設定したファイルでは、`Link` のフォルダーとファイル名を使う。
 
 `ClassName` でクラスの名前を変えても、読み込むリソースの名前は変わらない。
+
+`LogicalName` を設定したファイルには対応しない。
 
 ### メンバー
 
@@ -41,11 +43,15 @@ Roslyn 5.9 以降を含む .NET SDK と、C# 8 以降が要る。
 | `ClassName` | 上の「名前」のとおり | 生成するクラスの完全修飾名。 |
 | `Public` | `false` | `true` なら、クラスを `public` にする。 |
 | `EmitFormatMethods` | `false` | `true` なら、書式の引数を含む文字列ごとに、書式を適用した文字列を返す `Format<名前>` メソッドを生成する。 |
-| `EmitLocalizableResourceStringMethod` | `false` | `true` なら、`GetLocalizableResourceString` メソッドを生成する。Microsoft 版には無い。 |
+| `EmitLocalizableResourceStringMethod` | `false` | `true` なら、`GetLocalizableResourceString` メソッドを生成する。 |
 
 ### `EmitFormatMethods`
 
 `Greeting` の値が `Hello, {0}!` なら、`FormatGreeting(object? p0)` を生成する。`{0:N2}` のような書式指定つきの引数も数える。`{name}` のような名前つきの引数も使え、引数の名前は `name` になる。書式の適用には `Culture` を使う。
+
+- `{{0}}` のようにエスケープした波かっこは、引数として数えない。
+- 番号が飛んでいるときは、最大の番号まで引数を作る。`{1}` だけを含む文字列なら、引数は `p0` と `p1` になる。
+- `Format<名前>` メソッドは、`Public` が `true` でも `internal` にする。
 
 ### `EmitLocalizableResourceStringMethod`
 
@@ -61,7 +67,7 @@ title: Resources.GetLocalizableResourceString(nameof(Resources.MyRuleTitle)),
 | --- | --- | --- |
 | `ARSG0001` | エラー | resx ファイルを読み込めないか、XML として正しくない。 |
 | `ARSG0002` | エラー | `data` 要素に、名前か値が無い。 |
-| `ARSG0003` | エラー | 2 つのリソースの名前が、同じプロパティの名前になる。 |
+| `ARSG0003` | エラー | 2 つのリソースの名前が同じプロパティの名前になるか、リソースの名前が `ResourceManager` などの生成するメンバーと同じ名前になる。 |
 
 ## 開発
 
