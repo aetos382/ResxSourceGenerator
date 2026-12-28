@@ -100,7 +100,7 @@ The pre-commit hook is defined in `.gitconfig` as a config-based hook (Git 2.54 
 
 1. Move the entries in `AnalyzerReleases.Unshipped.md` to `AnalyzerReleases.Shipped.md` under the version to release.
 2. Run the Release workflow in Actions with the version. It creates a draft release with the package attached.
-3. Write the release notes, check the draft release, and publish it. The "Stage on nuget.org" workflow [stages](https://devblogs.microsoft.com/dotnet/nuget-staged-publishing/) the package on nuget.org with trusted publishing. Nobody can restore it yet at this point.
+3. Check the draft release and publish it. The "Stage on nuget.org" workflow [stages](https://devblogs.microsoft.com/dotnet/nuget-staged-publishing/) the package on nuget.org with trusted publishing. Nobody can restore it yet at this point.
 4. On nuget.org, check that the validation is complete and the contents are correct, and select Promote. This publishes the package, and it cannot be deleted afterward.
 
 Before the first release, create a trusted publishing policy on nuget.org. Set the repository to `aetos382/ResxSourceGenerator` and the workflow to `publish.yml`, and leave the environment empty. Limit the permission to staging.
