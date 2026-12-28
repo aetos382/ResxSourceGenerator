@@ -27,6 +27,16 @@ csproj にパッケージ参照を足す。
 </ItemGroup>
 ```
 
+Visual Studio で resx ファイルを追加すると、既定のジェネレーター（`ResXFileCodeGenerator`）が設定され、生成されるクラスが重複することがある。そのときは、`Generator` を空にし、`LastGenOutput` の指定と、作られた `Resources.Designer.cs` を消す。
+
+```xml
+<ItemGroup>
+  <EmbeddedResource Update="Properties/Resources.resx">
+    <Generator></Generator>
+  </EmbeddedResource>
+</ItemGroup>
+```
+
 プロジェクトの `EmbeddedResource` のうち、拡張子が `.resx` のファイルごとに、`internal static partial` のクラスを 1 つ生成する。カルチャつきのファイル（`Resources.ja.resx` など）からは生成しない。
 
 ## 生成するクラス
