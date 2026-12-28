@@ -4,7 +4,7 @@
     <IsRoslynComponent>true</IsRoslynComponent>
     <NeutralLanguage>en-US</NeutralLanguage>
     <IsPackable>true</IsPackable>
-    <Description>resx ファイルから、文字列リソースを読むための C# のクラスを生成するソース ジェネレーター。</Description>
+    <Description>A source generator that creates C# classes for accessing string resources in .resx files.</Description>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
 

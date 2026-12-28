@@ -1,24 +1,24 @@
 # Aetos.ResxSourceGenerator
 
-resx ファイルから、文字列リソースを読むための C# のクラスを生成するソース ジェネレーター。
+A source generator that creates C# classes for accessing string resources in .resx files.
 
-Roslyn 5.9 以降を含む .NET SDK と、C# 8 以降が要る。
+It requires a .NET SDK that includes Roslyn 5.9 or later, and C# 8 or later.
 
-## 使い方
+## Usage
 
-csproj にパッケージ参照を足す。
+Add a package reference to your csproj.
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Aetos.ResxSourceGenerator" Version="<バージョン>" PrivateAssets="all" />
+  <PackageReference Include="Aetos.ResxSourceGenerator" Version="<version>" PrivateAssets="all" />
 </ItemGroup>
 ```
 
-既定の設定でよければ、これだけでクラスが生成される。.NET SDK が、プロジェクトのフォルダーにある resx ファイルを自動で `EmbeddedResource` に含めるためである。
+If the default settings suit you, this is all you need. The .NET SDK automatically includes the .resx files in the project folder as `EmbeddedResource` items.
 
-設定を変えるときは、`EmbeddedResource` の `Update` で、ファイルごとに[メタデータ](#メタデータ)を指定する。
+To change the settings, use `Update` on `EmbeddedResource` to set [metadata](#metadata) for each file.
 
-Visual Studio で resx ファイルを追加すると、既定のジェネレーター（`ResXFileCodeGenerator`）が設定され、生成されるクラスが重複することがある。そのときは、`Generator` を空にし、`LastGenOutput` の指定と、作られた `Resources.Designer.cs` を消す。
+When you add a .resx file in Visual Studio, its default generator (`ResXFileCodeGenerator`) may be set on the file, which results in a duplicate class. In that case, set `Generator` to empty, and delete the `LastGenOutput` setting and the generated `Resources.Designer.cs`.
 
 ```xml
 <ItemGroup>
@@ -28,68 +28,68 @@ Visual Studio で resx ファイルを追加すると、既定のジェネレー
 </ItemGroup>
 ```
 
-プロジェクトの `EmbeddedResource` のうち、拡張子が `.resx` のファイルごとに、`internal static partial` のクラスを 1 つ生成する。カルチャつきのファイル（`Resources.ja.resx` など）からは生成しない。
+One `internal static partial` class is generated for each `EmbeddedResource` item in the project whose extension is `.resx`. No class is generated for culture-specific files (such as `Resources.ja.resx`).
 
-## 生成するクラス
+## Generated classes
 
-### 名前
+### Names
 
-クラスの完全修飾名は、`RootNamespace`、プロジェクトからの相対フォルダー、ファイル名をつないだものになる。`RootNamespace` が `Contoso` のプロジェクトの `Properties/Resources.resx` からは、`Contoso.Properties.Resources` を生成する。`Link` を設定したファイルでは、`Link` のフォルダーとファイル名を使う。
+The fully qualified name of the class consists of `RootNamespace`, the folder relative to the project, and the file name. For `Properties/Resources.resx` in a project whose `RootNamespace` is `Contoso`, the generated class is `Contoso.Properties.Resources`. For a file with `Link` set, the folder and file name of `Link` are used.
 
-`ClassName` でクラスの名前を変えても、読み込むリソースの名前は変わらない。
+Changing the class name with `ClassName` does not change the name of the resource that is loaded.
 
-`LogicalName` を設定したファイルには対応しない。
+Files with `LogicalName` set are not supported.
 
-### メンバー
+### Members
 
-- `ResourceManager`：クラスが使う `System.Resources.ResourceManager`。
-- `Culture`：リソースを引くときのカルチャ。`null` なら、現在のスレッドの `CurrentUICulture` を使う。
-- `GetResourceString`：名前を指定して文字列を返すメソッド。
-- 文字列ごとのプロパティ：書式の引数（`{0}` など）を含む文字列でも、書式を適用する前の文字列を返す。ドキュメント コメントには、resx に書かれた文字列を載せる。
+- `ResourceManager`: The `System.Resources.ResourceManager` that the class uses.
+- `Culture`: The culture used to look up resources. If it is `null`, the `CurrentUICulture` of the current thread is used.
+- `GetResourceString`: A method that returns the string with the specified name.
+- A property for each string: Even if the string contains format arguments (such as `{0}`), the property returns the string before formatting is applied. Its documentation comment contains the string as written in the .resx file.
 
-プロパティの名前は、リソースの名前のうち、識別子に使えない文字を `_` に置き換えたものになる。先頭が数字なら、前に `_` を付ける。
+The name of a property is the name of the resource with each character that cannot be used in an identifier replaced with `_`. If the name starts with a digit, `_` is prepended.
 
-`GetResourceString` と `GetLocalizableResourceString` は `internal`、ほかのメンバーは `public` にする。`Public` で変わるのはクラスの可視性だけで、メンバーの可視性は変わらない。
+`GetResourceString` and `GetLocalizableResourceString` are `internal`, and the other members are `public`. `Public` changes only the accessibility of the class, not that of its members.
 
-文字列でない項目（`type` か `mimetype` を持つ `data` 要素）からは、プロパティを生成しない。
+No property is generated for entries that are not strings (`data` elements with a `type` or `mimetype` attribute).
 
-## メタデータ
+## Metadata
 
-`EmbeddedResource` に設定する。
+Set the following metadata on `EmbeddedResource`.
 
-| 名前 | 既定値 | 内容 |
+| Name | Default | Description |
 | --- | --- | --- |
-| `GenerateSource` | カルチャつきのファイルは `false`、ほかは `true` | クラスを生成するか。 |
-| `ClassName` | 上の「名前」のとおり | 生成するクラスの完全修飾名。 |
-| `Public` | `false` | `true` なら、クラスを `public` にする。リソースの文字列を、ほかのアセンブリや XAML の `{x:Static}` から読むときに使う。 |
-| `EmitFormatMethods` | `false` | `true` なら、書式の引数を含む文字列ごとに、書式を適用した文字列を返す `Format<名前>` メソッドを生成する。 |
-| `EmitLocalizableResourceStringMethod` | `false` | `true` なら、`GetLocalizableResourceString` メソッドを生成する。 |
+| `GenerateSource` | `false` for culture-specific files, `true` for other files | Whether to generate a class. |
+| `ClassName` | As described in [Names](#names) | The fully qualified name of the generated class. |
+| `Public` | `false` | If `true`, the class is `public`. Use this to read the strings from other assemblies or with `{x:Static}` in XAML. |
+| `EmitFormatMethods` | `false` | If `true`, a `Format<name>` method that returns the formatted string is generated for each string that contains format arguments. |
+| `EmitLocalizableResourceStringMethod` | `false` | If `true`, a `GetLocalizableResourceString` method is generated. |
 
 ### `EmitFormatMethods`
 
-`Greeting` の値が `Hello, {0}!` なら、`FormatGreeting(object? p0)` を生成する。`{0:N2}` のような書式指定つきの引数も数える。`{name}` のような名前つきの引数も使え、引数の名前は `name` になる。書式の適用には `Culture` を使う。
+If the value of `Greeting` is `Hello, {0}!`, `FormatGreeting(object? p0)` is generated. Arguments with a format specifier, such as `{0:N2}`, are also counted. Named arguments such as `{name}` can also be used, in which case the parameter is named `name`. `Culture` is used for formatting.
 
-- `{{0}}` のようにエスケープした波かっこは、引数として数えない。
-- 番号が飛んでいるときは、最大の番号まで引数を作る。`{1}` だけを含む文字列なら、引数は `p0` と `p1` になる。
+- Escaped braces such as `{{0}}` are not counted as arguments.
+- If there are gaps in the numbering, parameters are generated up to the highest number. For a string that contains only `{1}`, the parameters are `p0` and `p1`.
 
 ### `EmitLocalizableResourceStringMethod`
 
-アナライザーの `DiagnosticDescriptor` などに渡す `LocalizableResourceString` を返すメソッドを生成する。プロジェクトは `Microsoft.CodeAnalysis` を参照している必要がある。
+Generates a method that returns a `LocalizableResourceString`, for use with types such as `DiagnosticDescriptor` in analyzers. The project must reference `Microsoft.CodeAnalysis`.
 
 ```csharp
 title: Resources.GetLocalizableResourceString(nameof(Resources.MyRuleTitle)),
 ```
 
-## 診断
+## Diagnostics
 
-| ID | 重大度 | 内容 |
+| ID | Severity | Description |
 | --- | --- | --- |
-| `ARSG0001` | エラー | resx ファイルを読み込めないか、XML として正しくない。 |
-| `ARSG0002` | エラー | `data` 要素に、名前か値が無い。 |
-| `ARSG0003` | エラー | 2 つのリソースの名前が同じプロパティの名前になるか、リソースの名前が `ResourceManager` などの生成するメンバーと同じ名前になる。 |
+| `ARSG0001` | Error | The .resx file cannot be read or is not valid XML. |
+| `ARSG0002` | Error | A `data` element has no name or no value. |
+| `ARSG0003` | Error | Two resource names result in the same property name, or a resource name results in the same name as a generated member such as `ResourceManager`. |
 
-## 開発
+## Development
 
-ビルドとテストは、直下で `dotnet build` と `dotnet test` を実行する。
+To build and test, run `dotnet build` and `dotnet test` in the root of the repository.
 
-コミット時に動く pre-commit フックは、Config-based hooks として `.gitconfig` に定義している（Git 2.54 以降）。clone したら、`git config set --append --local include.path ../.gitconfig` で有効にする。
+The pre-commit hook is defined in `.gitconfig` as a config-based hook (Git 2.54 or later). After cloning, enable it with `git config set --append --local include.path ../.gitconfig`.
