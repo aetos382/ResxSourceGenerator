@@ -7,6 +7,12 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-dotnet@v6.1.0'
         - 'aetos382/actions@v1.5.0'
+    '.github/workflows/publish.yml':
+        - 'actions/setup-dotnet@v6.1.0'
+        - 'nuget/login@v1.2.0'
+    '.github/workflows/release.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-dotnet@v6.1.0'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -30,3 +36,8 @@ dependencies:
         repo_id: 1491005251
         uses:
             - 'actions/upload-artifact@v7.0.2'
+    'nuget/login@v1.2.0':
+        ref: 'v1.2.0'
+        commit: 'sha1-8d196754b4036150537f80ac539e15c2f1028841'
+        owner_id: 968310
+        repo_id: 1037624552
