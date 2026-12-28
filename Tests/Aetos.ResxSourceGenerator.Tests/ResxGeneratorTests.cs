@@ -40,6 +40,21 @@ public sealed class ResxGeneratorTests
     }
 
     [TestMethod]
+    [DataRow("false", "", true)]
+    [DataRow("false", "false", false)]
+    [DataRow("true", "", false)]
+    [DataRow("true", "true", true)]
+    public void カルチャの有無とGenerateSourceに応じて_生成すると_クラスを作るかが決まる(string withCulture, string generateSource, bool expected)
+    {
+        var assembly = new GeneratorHost()
+            .Add("Resources.resx", "", [("WithCulture", withCulture), ("GenerateSource", generateSource)])
+            .Run(this._cancellationToken)
+            .Load();
+
+        Assert.AreEqual(expected, assembly.GetType("Contoso.Resources") is not null);
+    }
+
+    [TestMethod]
     public void ClassNameを指定したとき_文字列を読むと_元の名前のリソースから読む()
     {
         var type = new GeneratorHost()

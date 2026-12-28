@@ -24,11 +24,13 @@ internal sealed record ResxFile(
     bool EmitFormatMethods,
     bool EmitLocalizableResourceStringMethod)
 {
-    /// <summary>Reads the settings. Returns <see langword="null"/> if the file was not added by the targets of this package.</summary>
+    /// <summary>Reads the settings. Returns <see langword="null"/> if no class is generated for the file.</summary>
     public static ResxFile? Create(AdditionalText text, AnalyzerConfigOptions options, System.Threading.CancellationToken cancellationToken)
     {
-        var targetPath = GetMetadata(options, "ResxTargetPath");
-        if (targetPath.Length == 0)
+        var targetPath = GetMetadata(options, "TargetPath");
+
+        // 利用側が自分で AdditionalFiles に入れただけの resx ファイルには、TargetPath が無い。
+        if (targetPath.Length == 0 || !ShouldGenerate(options))
         {
             return null;
         }
@@ -37,16 +39,23 @@ internal sealed record ResxFile(
             text.Path,
             text.GetText(cancellationToken)?.ToString(),
             targetPath,
-            GetMetadata(options, "ResxManifestResourceName"),
+            GetMetadata(options, "ManifestResourceName"),
             GetMetadata(options, "ClassName"),
             IsTrue(options, "Public"),
             IsTrue(options, "EmitFormatMethods"),
             IsTrue(options, "EmitLocalizableResourceStringMethod"));
     }
 
+    private static bool ShouldGenerate(AnalyzerConfigOptions options)
+    {
+        return GetMetadata(options, "GenerateSource").Length == 0
+            ? !IsTrue(options, "WithCulture")
+            : IsTrue(options, "GenerateSource");
+    }
+
     private static string GetMetadata(AnalyzerConfigOptions options, string name)
     {
-        return options.TryGetValue("build_metadata.AdditionalFiles." + name, out var value) ? value.Trim() : "";
+        return options.TryGetValue("build_metadata.EmbeddedResource." + name, out var value) ? value.Trim() : "";
     }
 
     private static bool IsTrue(AnalyzerConfigOptions options, string name)

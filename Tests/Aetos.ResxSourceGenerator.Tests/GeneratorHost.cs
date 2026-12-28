@@ -52,13 +52,13 @@ internal sealed class GeneratorHost
 
         var options = new Dictionary<string, string>
         {
-            ["build_metadata.AdditionalFiles.ResxTargetPath"] = targetPath,
-            ["build_metadata.AdditionalFiles.ResxManifestResourceName"] = manifestResourceName,
+            ["build_metadata.EmbeddedResource.TargetPath"] = targetPath,
+            ["build_metadata.EmbeddedResource.ManifestResourceName"] = manifestResourceName,
         };
 
         foreach (var (name, value) in metadata ?? [])
         {
-            options["build_metadata.AdditionalFiles." + name] = value;
+            options["build_metadata.EmbeddedResource." + name] = value;
         }
 
         this._metadata[path] = options;
