@@ -6,8 +6,25 @@ Roslyn 5.9 以降を含む .NET SDK と、C# 8 以降が要る。
 
 ## 使い方
 
+csproj にパッケージ参照を足す。
+
 ```xml
-<PackageReference Include="Aetos.ResxSourceGenerator" Version="<バージョン>" PrivateAssets="all" />
+<ItemGroup>
+  <PackageReference Include="Aetos.ResxSourceGenerator" Version="<バージョン>" PrivateAssets="all" />
+</ItemGroup>
+```
+
+既定の設定でよければ、これだけでクラスが生成される。.NET SDK が、プロジェクトのフォルダーにある resx ファイルを自動で `EmbeddedResource` に含めるためである。
+
+設定を変えるときは、`EmbeddedResource` の `Update` で、ファイルごとに[メタデータ](#メタデータ)を指定する。
+
+```xml
+<ItemGroup>
+  <EmbeddedResource Update="Properties/Resources.resx">
+    <Public>true</Public>
+    <EmitFormatMethods>true</EmitFormatMethods>
+  </EmbeddedResource>
+</ItemGroup>
 ```
 
 プロジェクトの `EmbeddedResource` のうち、拡張子が `.resx` のファイルごとに、`internal static partial` のクラスを 1 つ生成する。カルチャつきのファイル（`Resources.ja.resx` など）からは生成しない。
