@@ -18,14 +18,6 @@ csproj にパッケージ参照を足す。
 
 設定を変えるときは、`EmbeddedResource` の `Update` で、ファイルごとに[メタデータ](#メタデータ)を指定する。
 
-```xml
-<ItemGroup>
-  <EmbeddedResource Update="Properties/Resources.resx">
-    <EmitFormatMethods>true</EmitFormatMethods>
-  </EmbeddedResource>
-</ItemGroup>
-```
-
 Visual Studio で resx ファイルを追加すると、既定のジェネレーター（`ResXFileCodeGenerator`）が設定され、生成されるクラスが重複することがある。そのときは、`Generator` を空にし、`LastGenOutput` の指定と、作られた `Resources.Designer.cs` を消す。
 
 ```xml
