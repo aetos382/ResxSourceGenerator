@@ -5,7 +5,6 @@
     <NeutralLanguage>en-US</NeutralLanguage>
     <IsPackable>true</IsPackable>
     <Description>A source generator that creates C# classes for accessing string resources in .resx files.</Description>
-    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
 
   <ItemGroup>
