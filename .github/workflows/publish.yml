@@ -1,0 +1,40 @@
+name: "Stage on nuget.org"
+
+# パッケージを nuget.org にステージする。公開されるのは、メンテナーが nuget.org で Promote したときである。
+# trusted publishing（OIDC）を使い、API キーは保存しない。
+# nuget.org の trusted publishing のポリシーは、このファイルの名前を参照している。
+on:
+  release:
+    types:
+      - published
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: "Download the package from the release"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.nupkg' --dir packages
+
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: "11.0.x"
+
+      - name: "Log in to nuget.org"
+        id: login
+        uses: NuGet/login@v1.2.0
+        with:
+          user: aetos
+
+      # API キーは、環境変数 NUGET_API_KEY から読み込まれる。
+      - name: "Stage"
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet package stage push packages/*.nupkg --source https://api.nuget.org/v3/index.json
