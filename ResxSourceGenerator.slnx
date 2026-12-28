@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Sources/Aetos.ResxSourceGenerator/Aetos.ResxSourceGenerator.csproj" />
+  <Project Path="Tests/Aetos.ResxSourceGenerator.Tests/Aetos.ResxSourceGenerator.Tests.csproj" />
+</Solution>
