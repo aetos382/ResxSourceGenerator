@@ -14,7 +14,7 @@ namespace Aetos.ResxSourceGenerator;
 /// <summary>Writes the source code of a class.</summary>
 internal static class ClassWriter
 {
-    private const string FieldName = "s_resourceManager";
+    private const string FieldName = "_resourceManager";
     private const string ReplaceNamesMethodName = "ReplaceFormatArgumentNames";
 
     private static readonly string[] LineBreaks = ["\r\n", "\n", "\r", "\u0085", "\u2028", "\u2029"];
