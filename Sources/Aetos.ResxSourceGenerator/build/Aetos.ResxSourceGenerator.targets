@@ -1,0 +1,19 @@
+<Project>
+  <!--
+    TargetPath（Link を反映した相対パス）、WithCulture、ManifestResourceName は、PrepareResourceNames が決める。
+    ResxTargetPath は、利用側が自分で AdditionalFiles に入れた resx ファイルと見分ける印も兼ねる。
+  -->
+  <Target Name="_AetosAddResxFilesAsAdditionalFiles"
+          DependsOnTargets="PrepareResourceNames"
+          BeforeTargets="GenerateMSBuildEditorConfigFileCore;CoreCompile"
+          Condition="'@(EmbeddedResource)' != ''">
+    <ItemGroup>
+      <_AetosResxFile Include="@(EmbeddedResource)"
+                      Condition="'%(Extension)' == '.resx' and ('%(EmbeddedResource.GenerateSource)' == 'true' or ('%(EmbeddedResource.GenerateSource)' == '' and '%(EmbeddedResource.WithCulture)' != 'true'))" />
+      <AdditionalFiles Include="@(_AetosResxFile)">
+        <ResxTargetPath>%(_AetosResxFile.TargetPath)</ResxTargetPath>
+        <ResxManifestResourceName>%(_AetosResxFile.ManifestResourceName)</ResxManifestResourceName>
+      </AdditionalFiles>
+    </ItemGroup>
+  </Target>
+</Project>

@@ -34,7 +34,7 @@ One `internal static partial` class is generated for each `EmbeddedResource` ite
 
 ### Names
 
-The fully qualified name of the class consists of `RootNamespace`, the folder relative to the project, and the file name. For `Properties/Resources.resx` in a project whose `RootNamespace` is `Contoso`, the generated class is `Contoso.Properties.Resources`. For a file with `Link` set, the folder and file name of `Link` are used.
+The fully qualified name of the class consists of `RootNamespace`, the folder relative to the project, and the file name. For `Properties/Resources.resx` in a project whose `RootNamespace` is `Contoso`, the generated class is `Contoso.Properties.Resources`. For a file with `Link` set, the folder and file name of `Link` are used. Characters that cannot be used in an identifier are replaced in the same way as in [property names](#members).
 
 Changing the class name with `ClassName` does not change the name of the resource that is loaded.
 
@@ -71,6 +71,8 @@ If the value of `Greeting` is `Hello, {0}!`, `FormatGreeting(object? p0)` is gen
 
 - Escaped braces such as `{{0}}` are not counted as arguments.
 - If there are gaps in the numbering, parameters are generated up to the highest number. For a string that contains only `{1}`, the parameters are `p0` and `p1`.
+- If a string contains both numbered and named arguments, the parameters for the numbered arguments come first.
+- No method is generated for a string that is not a valid composite format string.
 
 ### `EmitLocalizableResourceStringMethod`
 
