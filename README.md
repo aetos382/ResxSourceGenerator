@@ -21,7 +21,6 @@ csproj にパッケージ参照を足す。
 ```xml
 <ItemGroup>
   <EmbeddedResource Update="Properties/Resources.resx">
-    <Public>true</Public>
     <EmitFormatMethods>true</EmitFormatMethods>
   </EmbeddedResource>
 </ItemGroup>
@@ -53,10 +52,12 @@ Visual Studio で resx ファイルを追加すると、既定のジェネレー
 
 - `ResourceManager`：クラスが使う `System.Resources.ResourceManager`。
 - `Culture`：リソースを引くときのカルチャ。`null` なら、現在のスレッドの `CurrentUICulture` を使う。
-- `GetResourceString`：名前を指定して文字列を返す `internal` のメソッド。
+- `GetResourceString`：名前を指定して文字列を返すメソッド。
 - 文字列ごとのプロパティ：書式の引数（`{0}` など）を含む文字列でも、書式を適用する前の文字列を返す。ドキュメント コメントには、resx に書かれた文字列を載せる。
 
 プロパティの名前は、リソースの名前のうち、識別子に使えない文字を `_` に置き換えたものになる。先頭が数字なら、前に `_` を付ける。
+
+`GetResourceString` と `GetLocalizableResourceString` は `internal`、ほかのメンバーは `public` にする。`Public` で変わるのはクラスの可視性だけで、メンバーの可視性は変わらない。
 
 文字列でない項目（`type` か `mimetype` を持つ `data` 要素）からは、プロパティを生成しない。
 
@@ -68,7 +69,7 @@ Visual Studio で resx ファイルを追加すると、既定のジェネレー
 | --- | --- | --- |
 | `GenerateSource` | カルチャつきのファイルは `false`、ほかは `true` | クラスを生成するか。 |
 | `ClassName` | 上の「名前」のとおり | 生成するクラスの完全修飾名。 |
-| `Public` | `false` | `true` なら、クラスを `public` にする。 |
+| `Public` | `false` | `true` なら、クラスを `public` にする。リソースの文字列を、ほかのアセンブリや XAML の `{x:Static}` から読むときに使う。 |
 | `EmitFormatMethods` | `false` | `true` なら、書式の引数を含む文字列ごとに、書式を適用した文字列を返す `Format<名前>` メソッドを生成する。 |
 | `EmitLocalizableResourceStringMethod` | `false` | `true` なら、`GetLocalizableResourceString` メソッドを生成する。 |
 
@@ -78,7 +79,6 @@ Visual Studio で resx ファイルを追加すると、既定のジェネレー
 
 - `{{0}}` のようにエスケープした波かっこは、引数として数えない。
 - 番号が飛んでいるときは、最大の番号まで引数を作る。`{1}` だけを含む文字列なら、引数は `p0` と `p1` になる。
-- `Format<名前>` メソッドは、`Public` が `true` でも `internal` にする。
 
 ### `EmitLocalizableResourceStringMethod`
 
