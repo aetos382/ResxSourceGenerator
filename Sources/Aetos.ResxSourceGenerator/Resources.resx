@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="InvalidFileTitle" xml:space="preserve">
+    <value>The .resx file cannot be read</value>
+  </data>
+  <data name="InvalidFileMessage" xml:space="preserve">
+    <value>The .resx file cannot be read: {0}</value>
+  </data>
+  <data name="FileCannotBeOpened" xml:space="preserve">
+    <value>The file could not be opened.</value>
+  </data>
+  <data name="IncompleteDataTitle" xml:space="preserve">
+    <value>A data element has no name or no value</value>
+  </data>
+  <data name="IncompleteDataMessage" xml:space="preserve">
+    <value>The data element has no {0}</value>
+  </data>
+  <data name="DuplicateMemberTitle" xml:space="preserve">
+    <value>A resource name results in a member name that is already used</value>
+  </data>
+  <data name="DuplicateMemberMessage" xml:space="preserve">
+    <value>The resource name '{0}' results in the member name '{1}', which is already used in the class '{2}'</value>
+  </data>
+</root>

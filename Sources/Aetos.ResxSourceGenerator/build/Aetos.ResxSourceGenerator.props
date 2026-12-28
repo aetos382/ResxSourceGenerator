@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <AdditionalFileItemNames>$(AdditionalFileItemNames);EmbeddedResource</AdditionalFileItemNames>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <CompilerVisibleProperty Include="RootNamespace" />
+    <CompilerVisibleItemMetadata Include="EmbeddedResource" MetadataName="TargetPath" />
+    <CompilerVisibleItemMetadata Include="EmbeddedResource" MetadataName="ManifestResourceName" />
+    <CompilerVisibleItemMetadata Include="EmbeddedResource" MetadataName="WithCulture" />
+    <CompilerVisibleItemMetadata Include="EmbeddedResource" MetadataName="GenerateSource" />
+    <CompilerVisibleItemMetadata Include="EmbeddedResource" MetadataName="ClassName" />
+    <CompilerVisibleItemMetadata Include="EmbeddedResource" MetadataName="Public" />
+    <CompilerVisibleItemMetadata Include="EmbeddedResource" MetadataName="EmitFormatMethods" />
+    <CompilerVisibleItemMetadata Include="EmbeddedResource" MetadataName="EmitLocalizableResourceStringMethod" />
+  </ItemGroup>
+</Project>

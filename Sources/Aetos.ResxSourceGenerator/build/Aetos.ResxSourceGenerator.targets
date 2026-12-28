@@ -1,0 +1,9 @@
+<Project>
+  <!--
+    TargetPath（Link を反映した相対パス）、ManifestResourceName、WithCulture は、PrepareResourceNames が決める。
+    IDE のデザイン時ビルドでは、メタデータがコンパイラーに渡るまでに PrepareResourceNames が動かないことがあるので、先に動かす。
+  -->
+  <Target Name="_AetosPrepareResxMetadata"
+          DependsOnTargets="PrepareResourceNames"
+          BeforeTargets="GenerateMSBuildEditorConfigFileCore" />
+</Project>
