@@ -2,7 +2,7 @@
 
 A source generator that creates C# classes for accessing string resources in .resx files.
 
-It requires a .NET SDK that includes Roslyn 5.9 or later, and C# 8 or later.
+It requires a .NET SDK that includes Roslyn 5.12 or later, and C# 8 or later.
 
 ## Usage
 
